@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>心灵解忧书铺 · 今日心情抽签箱</title>
+  <style>
+    :root {
+      --bg-cream: #FAF6F0;
+      --card-white: #FFFDF9;
+      --forest-green: #4A6B5D;
+      --forest-dark: #26312A;
+      --warm-orange: #D97736;
+      --soft-border: #E5DDD0;
+      --text-muted: #6B706B;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--forest-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 16px 48px;
+      line-height: 1.65;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 560px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #E8EFEA;
+      color: var(--forest-green);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 26px;
+      color: var(--forest-dark);
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+
+    .mood-panel {
+      background: var(--card-white);
+      border: 1px solid var(--soft-border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 6px 20px rgba(38, 49, 42, 0.05);
+      margin-bottom: 22px;
+      text-align: center;
+    }
+
+    .panel-tip {
+      font-size: 14px;
+      color: var(--forest-green);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .mood-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    button.mood-btn {
+      background: var(--bg-cream);
+      border: 1.5px solid var(--soft-border);
+      color: var(--forest-dark);
+      padding: 12px 10px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    button.mood-btn:hover,
+    button.mood-btn.active {
+      background: var(--forest-green);
+      border-color: var(--forest-green);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    button.blind-btn {
+      width: 100%;
+      background: var(--warm-orange);
+      border: none;
+      color: #FFFFFF;
+      padding: 13px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    button.blind-btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .draw-box {
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .placeholder-box {
+      width: 100%;
+      background: rgba(255, 253, 249, 0.7);
+      border: 1.5px dashed #CFC5B4;
+      border-radius: 18px;
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .prescription-card {
+      width: 100%;
+      background: var(--card-white);
+      border: 1.5px solid var(--forest-green);
+      border-radius: 18px;
+      padding: 24px 22px;
+      box-shadow: 0 10px 28px rgba(74, 107, 93, 0.12);
+      animation: fadeUp 0.4s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .shake {
+      animation: shakeBox 0.45s ease;
+    }
+
+    @keyframes shakeBox {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-2deg); }
+      50% { transform: rotate(2deg); }
+      75% { transform: rotate(-1.5deg); }
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px dashed var(--soft-border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--forest-green);
+    }
+
+    .mood-tag {
+      background: #FDF0E6;
+      color: var(--warm-orange);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .quote-text {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--forest-dark);
+      background: var(--bg-cream);
+      padding: 14px 16px;
+      border-left: 4px solid var(--warm-orange);
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+
+    .book-info {
+      margin-bottom: 14px;
+    }
+
+    .book-label {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .book-name {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--forest-green);
+    }
+
+    .pharmacist-note {
+      background: #F2F6F4;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      color: var(--forest-dark);
+    }
+
+    .pharmacist-note strong {
+      color: var(--forest-green);
+    }
+
+    .card-footer {
+      margin-top: 16px;
+      padding-top: 10px;
+      border-top: 1px solid var(--soft-border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    footer a {
+      color: var(--forest-green);
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">居銮中华中学 · 初二《疗愈阅读》成果展</div>
+      <h1>📖 心灵解忧书铺 · 今日心情抽签箱</h1>
+      <p class="subtitle">选一个此刻最贴近你的心情，抽取一张专属《情绪阅读处方签》</p>
+    </header>
+
+    <section class="mood-panel">
+      <div class="panel-tip">此刻的你，心里正下着怎样的天气？</div>
+      <div class="mood-grid">
+        <button class="mood-btn" data-mood="有点焦虑">🌧️ 有点焦虑</button>
+        <button class="mood-btn" data-mood="感到孤单">🌙 感到孤单</button>
+        <button class="mood-btn" data-mood="需要一点勇气">🌱 需要一点勇气</button>
+        <button class="mood-btn" data-mood="想静一静">🍵 想静一静</button>
+      </div>
+      <button class="blind-btn" id="blindBtn">✨ 闭眼盲抽一张今日书签</button>
+    </section>
+
+    <main class="draw-box" id="drawBox">
+      <div class="placeholder-box">
+        👆 点击上方任意心情按钮，开启你的今日阅读处方
+      </div>
+    </main>
+
+    <footer>
+      <p>阅读是一座随身携带的避难所 · <a href="./">返回班级阅读空间主页</a></p>
+    </footer>
+  </div>
+
+  <script>
+    // =================================================================
+    // 【教师与学生修改区】想添加或修改处方签，只需按下方格式增删大括号内容即可
+    // =================================================================
+    const prescriptions = [
+      {
+        moods: ["有点焦虑", "想静一静"],
+        quote: "“你不需要立刻想通所有事，先允许自己像云一样慢下来。”",
+        book: "《蛤蟆先生去看心理师》 · 罗伯特·戴博德",
+        note: "焦虑往往是因为你太想把事情做好了。今晚先合上练习册，泡杯温水读十页书吧。"
+      },
+      {
+        moods: ["有点焦虑", "需要一点勇气"],
+        quote: "“遇到不顺时，先把大问题拆成今天能做的一件小事。走得不快没关系。”",
+        book: "《佐贺的超级阿嬷》 · 岛田洋七",
+        note: "考卷分数只是这一周的天气预报，不是你整个人生的定义。深呼吸，你已经很努力了。"
+      },
+      {
+        moods: ["感到孤单"],
+        quote: "“如果你驯服了我，我们就彼此需要。对我而言，你就是世界上独一无二的。”",
+        book: "《小王子》 · 圣-埃克苏佩里",
+        note: "感到格格不入的时候，并不是你不够好，只是你正在寻找频率相同的灵魂。"
+      },
+      {
+        moods: ["感到孤单", "想静一静"],
+        quote: "“它在路上慢慢地滚，欣赏路边的野花，和虫子聊天，不再急着寻找失落的一角。”",
+        book: "《失落的一角》 · 谢尔·希尔弗斯坦",
+        note: "一个人独处的时光，其实是内心在悄悄积蓄能量的时刻，好好陪伴自己吧。"
+      },
+      {
+        moods: ["需要一点勇气"],
+        quote: "“在正确与善良之间做选择时，请选择善良。”",
+        book: "《奇迹男孩》 · R.J.帕拉西奥",
+        note: "真正的勇敢不是不害怕，而是即使手心冒汗，依然愿意迈出善意的第一步。"
+      },
+      {
+        moods: ["需要一点勇气", "有点焦虑"],
+        quote: "“接纳自己的不完美不是停止成长，而是带着真实的自己继续出发。”",
+        book: "《青蛙弗洛格的成长故事》 · 马克斯·维尔修思",
+        note: "每个人都有自己的花期，不用拿别人的高光时刻来对比自己的日常。"
+      },
+      {
+        moods: ["想静一静", "感到孤单"],
+        quote: "“只要有想见的人，就不再是孤身一人。”",
+        book: "《夏目友人帐》 · 绿川幸",
+        note: "愿这本书里的温柔与微光，能像傍晚的微风一样轻轻抱住疲惫的你。"
+      },
+      {
+        moods: ["想静一静"],
+        quote: "“有些告别和变化需要时间消化。允许自己怀念，也允许自己慢慢长大。”",
+        book: "《城南旧事》 · 林海音",
+        note: "把心里的杂音调成静音，在文字里给自己留二十分钟不被打扰的安静时光。"
+      }
+    ];
+
+    const drawBox = document.getElementById("drawBox");
+    const moodBtns = document.querySelectorAll(".mood-btn");
+    const blindBtn = document.getElementById("blindBtn");
+
+    function pickCard(selectedMood) {
+      let pool = prescriptions;
+      if (selectedMood) {
+        const filtered = prescriptions.filter(item => item.moods.includes(selectedMood));
+        if (filtered.length > 0) pool = filtered;
+      }
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+      const tagLabel = selectedMood || chosen.moods[0];
+
+      drawBox.classList.remove("shake");
+      void drawBox.offsetWidth;
+      drawBox.classList.add("shake");
+
+      setTimeout(() => {
+        drawBox.innerHTML = `
+          <article class="prescription-card">
+            <div class="card-header">
+              <span class="card-title">✦ 情绪阅读处方签</span>
+              <span class="mood-tag">${tagLabel}</span>
+            </div>
+            <div class="quote-text">${chosen.quote}</div>
+            <div class="book-info">
+              <div class="book-label">今日推荐 · 一本好书</div>
+              <div class="book-name">${chosen.book}</div>
+            </div>
+            <div class="pharmacist-note">
+              <strong>💊 药剂师暖心寄语：</strong>${chosen.note}
+            </div>
+            <div class="card-footer">
+              <span>服用方式：按自己的节奏阅读</span>
+              <span>温柔不限量</span>
+            </div>
+          </article>
+        `;
+      }, 220);
+    }
+
+    moodBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        moodBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        pickCard(btn.dataset.mood);
+      });
+    });
+
+    blindBtn.addEventListener("click", () => {
+      moodBtns.forEach(b => b.classList.remove("active"));
+      pickCard("");
+    });
+  </script>
+</body>
+</html>
